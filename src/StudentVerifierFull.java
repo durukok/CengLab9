@@ -10,9 +10,6 @@ public class StudentVerifierFull{
         }
         return hash;
     }
-
-
-
     public static int modPow(int base,int exponent,int mod){
         long result=1;
         long b=base%mod;
@@ -27,13 +24,11 @@ public class StudentVerifierFull{
         }
         return (int)result;
     }
-
     public static boolean verifyMessage(String message, int signature) {
         int hashFromMessage = simpleHash(message);
         int hashFromSignature = modPow(signature, E, N);
         return hashFromMessage == hashFromSignature;
     }
-
     public static void main(String[] args) {
 
         String receivedMessage = "Exam will be on Friday at 10:00.";
@@ -46,7 +41,6 @@ public class StudentVerifierFull{
         boolean isValid = verifyMessage(receivedMessage, receivedSignature);
 
         System.out.println("\nIs the message valid (from the real teacher)? " + isValid);
-
 
         String tamperedMessage = "Exam will be on Monday at 10:00.";
         boolean isValidTampered = verifyMessage(tamperedMessage, receivedSignature);

@@ -2,9 +2,6 @@ public class TeacherSigner {
     private static final int N=3233;
     private static final int E = 17;
     private static final int D = 2753;
-
-
-
     public static int simpleHash(String message){
         int hash=0;
         for(int i=0;i<message.length();i++){
@@ -13,9 +10,6 @@ public class TeacherSigner {
         }
         return hash;
     }
-
-
-
     public static int modPow(int base,int exponent,int mod){
         long result=1;
         long b=base%mod;
@@ -30,7 +24,6 @@ public class TeacherSigner {
         }
         return (int)result;
     }
-
     public static int signHash(int hashValue){
         return modPow(hashValue,D,N);
     }
@@ -38,8 +31,6 @@ public class TeacherSigner {
         int h = simpleHash(message);
         return signHash(h);
     }
-
-
     public static void main(String[] args) {
         String message = "Exam will be on Friday at 10:00.";
 
@@ -58,6 +49,4 @@ public class TeacherSigner {
         System.out.println("N = " + N + ", E = " + E);
 
     }
-
-
 }
